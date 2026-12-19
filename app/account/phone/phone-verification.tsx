@@ -3,15 +3,16 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { BadgeCheck, ShieldCheck } from "lucide-react";
+import { BadgeCheck, Mail, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { apiSend, errorMessage } from "@/lib/api/client";
 import { keys, useMe } from "@/lib/api/queries";
 import { normalisePhone } from "@/lib/validation";
-import { Button, Card, Field, Input, Skeleton } from "@/components/ui";
+import { Button, Card, Dialog, Field, Input, Skeleton } from "@/components/ui";
 import type { Me } from "@/lib/types";
 
-type Sent = { sentTo: string; expiresInSeconds: number; devCode?: string };
+/** channel "email": the code went to the account's email (sentTo is the masked address) while SMS is unavailable. */
+type Sent = { channel?: "sms" | "email"; sentTo: string; expiresInSeconds: number; devCode?: string };
 
 export function PhoneVerification({ next }: { next: string | null }) {
   const router = useRouter();
@@ -23,6 +24,7 @@ export function PhoneVerification({ next }: { next: string | null }) {
   const [sent, setSent] = useState<(Sent & { phone: string }) | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [emailNotice, setEmailNotice] = useState(false);
 
   if (!me.data) return <Skeleton className="h-72 max-w-xl rounded-lg" />;
   const verified = me.data.phoneVerified && !changing;
@@ -37,7 +39,8 @@ export function PhoneVerification({ next }: { next: string | null }) {
       const result = await apiSend<Sent>("POST", "/me/phone/request-code", { phone: normalised });
       setSent({ ...result, phone: normalised });
       setCode("");
-      toast.success(`Code sent to ${result.sentTo}`);
+      if (result.channel === "email") setEmailNotice(true);
+      else toast.success(`Code sent to ${result.sentTo}`);
     } catch (failure) {
       setError(errorMessage(failure));
     } finally {
@@ -90,7 +93,7 @@ export function PhoneVerification({ next }: { next: string | null }) {
           </div>
         ) : !sent ? (
           <form onSubmit={request} className="flex flex-col gap-4" noValidate>
-            <Field label="Mobile number" htmlFor="phone" hint="We'll text you a 6-digit code" error={error}>
+            <Field label="Mobile number" htmlFor="phone" hint="We'll send you a 6-digit code to confirm it" error={error}>
               <div className="flex">
                 <span className="grid h-11 place-items-center rounded-l-md border border-r-0 border-border bg-mist px-3 text-sm font-semibold text-ink-muted">+234</span>
                 <Input id="phone" type="tel" inputMode="tel" autoComplete="tel-national" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="0803 123 4567" className="h-11 rounded-l-none" autoFocus />
@@ -110,7 +113,15 @@ export function PhoneVerification({ next }: { next: string | null }) {
         ) : (
           <form onSubmit={verify} className="flex flex-col gap-4" noValidate>
             <p className="text-sm text-ink">
-              Enter the code we sent to <strong>{sent.sentTo}</strong>. It expires in {Math.round(sent.expiresInSeconds / 60)} minutes.
+              {sent.channel === "email" ? (
+                <>
+                  Enter the code we emailed to <strong>{sent.sentTo}</strong>. Check your spam folder if you can&apos;t see it. It expires in {Math.round(sent.expiresInSeconds / 60)} minutes.
+                </>
+              ) : (
+                <>
+                  Enter the code we sent to <strong>{sent.sentTo}</strong>. It expires in {Math.round(sent.expiresInSeconds / 60)} minutes.
+                </>
+              )}
             </p>
             {sent.devCode ? <p className="rounded-md bg-info-soft px-3 py-2 text-xs text-info">Development mode: your code is {sent.devCode}</p> : null}
             <Field label="6-digit code" htmlFor="code" error={error}>
@@ -130,6 +141,18 @@ export function PhoneVerification({ next }: { next: string | null }) {
           </form>
         )}
       </Card>
+      <Dialog
+        open={emailNotice}
+        onOpenChange={setEmailNotice}
+        title="Check your email"
+        description={sent ? `We sent a 6-digit verification code to ${sent.sentTo}.` : undefined}
+        footer={<Button onClick={() => setEmailNotice(false)}>Enter code</Button>}
+      >
+        <p className="flex gap-3 text-sm text-ink-muted">
+          <Mail className="mt-0.5 size-4 shrink-0 text-ink-subtle" />
+          <span>It can take a minute to arrive. If you can&apos;t find it, check your spam or promotions folder. The code expires in 10 minutes.</span>
+        </p>
+      </Dialog>
     </div>
   );
 }
