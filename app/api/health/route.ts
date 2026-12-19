@@ -9,3 +9,4 @@ export async function GET() {
   const apiOk = call.ok && call.response.ok;
   return NextResponse.json({ ok: apiOk, api: apiOk ? "reachable" : "unreachable" }, { status: apiOk ? 200 : 503 });
 }
+
