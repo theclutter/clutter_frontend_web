@@ -15,7 +15,7 @@ export function EditListing({ id }: { id: string }) {
   const meta = useMeta();
   const listing = useOwnListing(id);
   if (meta.isError || listing.isError) return <ErrorBox message={errorMessage(meta.error ?? listing.error)} />;
-  if (!meta.data || !listing.data) return <Skeleton className="h-[36rem] rounded-xl" />;
+  if (!meta.data || !listing.data) return <Skeleton className="h-[36rem] rounded-lg" />;
   if (!listing.data.isOwner) return <ErrorBox message="You can only edit your own listings." />;
   if (listing.data.status === "sold" || listing.data.status === "removed") return <ErrorBox message="This listing can no longer be edited." />;
   return <EditForm meta={meta.data} listing={listing.data} />;

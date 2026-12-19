@@ -6,7 +6,7 @@
  */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-face), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --color-forest: #103b28;
   --color-forest-800: #0b2b1d;
@@ -35,10 +35,10 @@
   --color-info: #1d5fa8;
   --color-info-soft: #e1ecfa;
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.25rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
 }
 
 @layer base {
@@ -49,16 +49,18 @@
     @apply bg-background text-ink font-sans antialiased;
   }
   ::selection {
-    @apply bg-lime text-forest;
+    @apply bg-mint text-forest;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-green;
   }
 }
 
+/* Headings and prices: Inter, heavier and slightly tighter than body text. */
 @utility font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 @utility tabular {

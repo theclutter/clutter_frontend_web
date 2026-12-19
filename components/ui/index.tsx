@@ -14,9 +14,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-green text-white hover:bg-green-700",
-        dark: "bg-forest text-lime hover:bg-forest-800",
-        outline: "border border-border-strong bg-surface text-ink hover:bg-muted",
+        primary: "bg-green text-white shadow-sm hover:bg-green-700",
+        dark: "bg-forest text-white hover:bg-forest-800",
+        outline: "border border-border-strong bg-surface text-ink shadow-sm hover:bg-muted",
         ghost: "text-ink-muted hover:bg-muted hover:text-ink",
         danger: "bg-danger text-white hover:bg-danger/90",
         "danger-soft": "bg-danger-soft text-danger hover:bg-danger-soft/70",
@@ -40,7 +40,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 /* ---------- Form controls ---------- */
 
-const control = "w-full rounded-md border border-border bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle focus:border-green focus:outline-none focus:ring-2 focus:ring-green/20 disabled:bg-muted";
+const control = "w-full rounded-md border border-border bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle focus:border-green focus:outline-none focus:ring-1 focus:ring-green disabled:bg-muted";
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...props }, ref) {
   return <input ref={ref} className={cn(control, "h-10", className)} {...props} />;
@@ -84,17 +84,17 @@ export function Field({ label, hint, error, children, htmlFor }: { label: string
 export type Tone = "neutral" | "brand" | "success" | "warning" | "danger" | "info" | "dark";
 const toneClass: Record<Tone, string> = {
   neutral: "bg-muted text-ink-muted",
-  brand: "bg-mint text-forest",
+  brand: "bg-muted text-forest",
   success: "bg-success-soft text-success",
   warning: "bg-warning-soft text-warning",
   danger: "bg-danger-soft text-danger",
   info: "bg-info-soft text-info",
-  dark: "bg-forest text-lime",
+  dark: "bg-forest text-white",
 };
 
 export function Badge({ tone = "neutral", children, className, icon: Icon }: { tone?: Tone; children: ReactNode; className?: string; icon?: LucideIcon }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap", toneClass[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium whitespace-nowrap", toneClass[tone], className)}>
       {Icon ? <Icon className="size-3" /> : null}
       {children}
     </span>
@@ -111,14 +111,10 @@ export function CardHeader({ title, description, action, icon: Icon }: { title: 
   return (
     <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
       <div className="flex items-start gap-3">
-        {Icon ? (
-          <span className="mt-0.5 grid size-8 place-items-center rounded-md bg-mint text-forest">
-            <Icon className="size-4" />
-          </span>
-        ) : null}
+        {Icon ? <Icon className="mt-0.5 size-4 shrink-0 text-ink-muted" /> : null}
         <div>
-          <h2 className="text-sm font-bold text-ink">{title}</h2>
-          {description ? <p className="mt-0.5 text-xs text-ink-muted">{description}</p> : null}
+          <h2 className="text-base font-semibold text-ink">{title}</h2>
+          {description ? <p className="mt-0.5 text-sm text-ink-muted">{description}</p> : null}
         </div>
       </div>
       {action}
@@ -131,10 +127,10 @@ export function CardHeader({ title, description, action, icon: Icon }: { title: 
 export function Avatar({ name, src, size = 36 }: { name: string; src?: string | null; size?: number }) {
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element -- remote avatars from several hosts
-    return <img src={src} alt="" width={size} height={size} className="shrink-0 rounded-full bg-mint object-cover" style={{ width: size, height: size }} />;
+    return <img src={src} alt="" width={size} height={size} className="shrink-0 rounded-full bg-muted object-cover" style={{ width: size, height: size }} />;
   }
   return (
-    <span className="grid shrink-0 place-items-center rounded-full bg-forest font-bold text-lime" style={{ width: size, height: size, fontSize: size * 0.38 }}>
+    <span className="grid shrink-0 place-items-center rounded-full bg-forest font-semibold text-white" style={{ width: size, height: size, fontSize: size * 0.38 }}>
       {initials(name) || "?"}
     </span>
   );
@@ -149,9 +145,7 @@ export function Skeleton({ className }: { className?: string }) {
 export function EmptyState({ icon: Icon, title, body, action }: { icon: LucideIcon; title: string; body?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 px-6 py-14 text-center">
-      <span className="mb-1 grid size-12 place-items-center rounded-full bg-mint text-green">
-        <Icon className="size-6" />
-      </span>
+      <Icon className="mb-1 size-8 text-ink-subtle" strokeWidth={1.5} />
       <p className="font-semibold text-ink">{title}</p>
       {body ? <p className="max-w-sm text-sm text-ink-muted">{body}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
@@ -182,7 +176,7 @@ export function Table({ children, className }: { children: ReactNode; className?
   );
 }
 export const Th = ({ children, className }: { children?: ReactNode; className?: string }) => (
-  <th className={cn("border-b border-border bg-mist px-4 py-2.5 text-[11px] font-bold tracking-wide text-ink-muted uppercase", className)}>{children}</th>
+  <th className={cn("border-b border-border bg-mist px-4 py-2.5 text-xs font-semibold text-ink-muted", className)}>{children}</th>
 );
 export const Td = ({ children, className }: { children?: ReactNode; className?: string }) => <td className={cn("border-b border-border px-4 py-3 align-middle", className)}>{children}</td>;
 
@@ -221,7 +215,7 @@ export function Tabs<T extends string>({ items, value, onChange }: { items: { va
           )}
         >
           {item.label}
-          {item.count !== undefined ? <span className={cn("rounded-full px-1.5 text-[11px] tabular", item.value === value ? "bg-mint text-forest" : "bg-border")}>{item.count}</span> : null}
+          {item.count !== undefined ? <span className={cn("rounded-full px-1.5 text-[11px] tabular", item.value === value ? "bg-muted text-ink" : "bg-border")}>{item.count}</span> : null}
         </button>
       ))}
     </div>
@@ -234,8 +228,8 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-forest/50 backdrop-blur-[2px]" />
-        <DialogPrimitive.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl bg-surface shadow-2xl">
+        <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-black/40" />
+        <DialogPrimitive.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col rounded-lg border border-border bg-surface shadow-lg">
           <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-4">
             <div>
               <DialogPrimitive.Title className="font-bold text-ink">{title}</DialogPrimitive.Title>
@@ -260,7 +254,7 @@ export function KeyValue({ items }: { items: { label: string; value: ReactNode }
     <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
       {items.map((item) => (
         <div key={item.label} className="min-w-0">
-          <dt className="text-[11px] font-bold tracking-wide text-ink-subtle uppercase">{item.label}</dt>
+          <dt className="text-xs font-medium text-ink-muted">{item.label}</dt>
           <dd className="mt-0.5 truncate text-sm text-ink">{item.value}</dd>
         </div>
       ))}

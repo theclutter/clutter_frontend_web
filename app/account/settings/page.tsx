@@ -15,10 +15,10 @@ import { Bell, KeyRound, TriangleAlert } from "lucide-react";
 export default function SettingsPage() {
   const me = useMe(true);
   const meta = useMeta();
-  if (!me.data || !meta.data) return <Skeleton className="h-[32rem] max-w-2xl rounded-xl" />;
+  if (!me.data || !meta.data) return <Skeleton className="h-[32rem] max-w-2xl rounded-lg" />;
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      <h1 className="font-display text-3xl text-ink">Settings</h1>
+      <h1 className="font-display text-2xl text-ink">Settings</h1>
       <Notifications me={me.data} meta={meta.data} />
       <Password me={me.data} />
       <DeleteAccount me={me.data} />

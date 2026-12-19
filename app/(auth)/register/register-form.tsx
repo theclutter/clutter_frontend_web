@@ -44,7 +44,7 @@ export function RegisterForm({ next }: { next: string }) {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ink">Create your account</h1>
+      <h1 className="font-display text-2xl text-ink">Create your account</h1>
       <p className="mt-2 text-ink-muted">Free, and it takes a minute. You&apos;ll verify your phone number before you sell.</p>
       <form onSubmit={submit} className="mt-8 flex flex-col gap-4" noValidate>
         <Field label="Full name" htmlFor="name" error={errors.name}>

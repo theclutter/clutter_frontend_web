@@ -10,7 +10,7 @@ export function ListingGallery({ images, title, dimmed }: { images: ListingImage
   const count = images.length;
   if (!count) {
     return (
-      <div className="grid aspect-[4/3] place-items-center rounded-xl bg-muted text-ink-subtle">
+      <div className="grid aspect-[4/3] place-items-center rounded-lg bg-muted text-ink-subtle">
         <ImageOff className="size-10" />
       </div>
     );
@@ -21,7 +21,7 @@ export function ListingGallery({ images, title, dimmed }: { images: ListingImage
   return (
     <div className="flex flex-col gap-3">
       <div
-        className="relative aspect-[4/3] overflow-hidden rounded-xl bg-forest/95"
+        className="relative aspect-[4/3] overflow-hidden rounded-lg bg-forest/95"
         tabIndex={0}
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") go(-1);

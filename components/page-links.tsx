@@ -18,7 +18,7 @@ export function PageLinks({ page, totalPages, href }: { page: number; totalPages
       {sorted.map((value, index) => (
         <span key={value} className="flex items-center gap-1.5">
           {index > 0 && value - sorted[index - 1]! > 1 ? <span className="px-1 text-ink-subtle">…</span> : null}
-          <Link href={href(value)} aria-current={value === page ? "page" : undefined} className={cn(item, value === page ? "bg-forest text-lime" : "border border-border bg-surface text-ink hover:bg-muted")}>
+          <Link href={href(value)} aria-current={value === page ? "page" : undefined} className={cn(item, value === page ? "bg-forest text-white" : "border border-border bg-surface text-ink hover:bg-muted")}>
             {value}
           </Link>
         </span>

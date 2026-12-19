@@ -41,7 +41,7 @@ export function LoginForm({ next }: { next: string }) {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ink">Welcome back</h1>
+      <h1 className="font-display text-2xl text-ink">Welcome back</h1>
       <p className="mt-2 text-ink-muted">Sign in to sell, save items and contact sellers.</p>
       <form onSubmit={submit} className="mt-8 flex flex-col gap-4" noValidate>
         <Field label="Email" htmlFor="email">

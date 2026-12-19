@@ -23,10 +23,10 @@ export function AccountNav() {
       {ITEMS.map((item) => {
         const active = item.href === "/account" ? pathname === "/account" : pathname.startsWith(item.href);
         return (
-          <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={cn("flex shrink-0 items-center gap-3 rounded-md px-3 py-2.5 text-sm font-semibold", active ? "bg-forest text-lime" : "text-ink-muted hover:bg-muted hover:text-ink")}>
+          <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={cn("flex shrink-0 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium", active ? "bg-muted text-ink" : "text-ink-muted hover:bg-muted hover:text-ink")}>
             <item.icon className="size-4" />
             {item.label}
-            {item.href === "/account/notifications" && unread.data?.count ? <span className={cn("ml-auto rounded-full px-1.5 text-[11px] tabular", active ? "bg-lime text-forest" : "bg-danger text-white")}>{unread.data.count}</span> : null}
+            {item.href === "/account/notifications" && unread.data?.count ? <span className={cn("ml-auto rounded-full px-1.5 text-[11px] tabular", "bg-danger text-white")}>{unread.data.count}</span> : null}
           </Link>
         );
       })}

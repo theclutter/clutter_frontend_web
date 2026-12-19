@@ -20,19 +20,19 @@ export function FreshnessBadge({ freshness, status }: { freshness: Freshness | n
 export function ListingCard({ listing, priority }: { listing: Listing; priority?: boolean }) {
   const cover = listing.images[0]?.url;
   return (
-    <Link href={`/listings/${listing.id}`} className="group flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-shadow hover:shadow-lg hover:shadow-forest/5">
+    <Link href={`/listings/${listing.id}`} className="group flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-border-strong">
       <div className="relative grid aspect-square place-items-center overflow-hidden bg-muted">
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- listing photos come from several hosts
-          <img src={cover} alt={listing.title} loading={priority ? "eager" : "lazy"} className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+          <img src={cover} alt={listing.title} loading={priority ? "eager" : "lazy"} className="absolute inset-0 size-full object-cover" />
         ) : (
           <ImageOff className="size-8 text-ink-subtle" />
         )}
-        {listing.status === "sold" ? <span className="absolute inset-0 grid place-items-center bg-forest/55 text-sm font-bold tracking-widest text-lime uppercase">Sold</span> : null}
+        {listing.status === "sold" ? <span className="absolute inset-0 grid place-items-center bg-black/45 text-sm font-semibold text-white">Sold</span> : null}
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-3">
-        <p className="font-display text-lg text-ink">{formatNaira(listing.price)}</p>
-        <p className="line-clamp-2 min-h-10 text-sm font-semibold text-ink">{listing.title}</p>
+        <p className="line-clamp-2 min-h-10 text-sm text-ink">{listing.title}</p>
+        <p className="text-base font-bold text-ink tabular">{formatNaira(listing.price)}</p>
         <p className="flex items-center gap-1 text-xs text-ink-muted">
           <MapPin className="size-3.5" /> {listing.area?.name ?? "Abakaliki"}
         </p>

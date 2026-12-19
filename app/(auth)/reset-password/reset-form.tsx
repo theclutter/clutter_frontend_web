@@ -37,7 +37,7 @@ export function ResetForm({ initialEmail }: { initialEmail: string }) {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ink">Reset your password</h1>
+      <h1 className="font-display text-2xl text-ink">Reset your password</h1>
       <p className="mt-2 text-ink-muted">If an account exists for this email, we sent it a 6-digit code. It expires in 10 minutes.</p>
       <form onSubmit={submit} className="mt-8 flex flex-col gap-4" noValidate>
         <Field label="Email" htmlFor="email" error={errors.email}>

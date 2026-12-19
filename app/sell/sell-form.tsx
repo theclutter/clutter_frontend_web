@@ -62,19 +62,19 @@ function Form({ meta, me }: { meta: Meta; me: Me }) {
   return (
     <div className="flex flex-col gap-6">
       {needsPhone ? (
-        <div className="flex flex-col gap-3 rounded-xl border border-warning/30 bg-warning-soft p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 rounded-lg border border-warning/30 bg-warning-soft p-5 sm:flex-row sm:items-center">
           <ShieldCheck className="size-8 shrink-0 text-warning" />
           <div className="flex-1">
             <p className="font-semibold text-ink">Verify your phone number to publish</p>
             <p className="text-sm text-ink-muted">Buyers reach you on it. You can still fill this in and save a draft.</p>
           </div>
-          <Link href="/account/phone?next=/sell" className="rounded-md bg-forest px-4 py-2.5 text-center text-sm font-semibold text-lime hover:bg-forest-800">
+          <Link href="/account/phone?next=/sell" className="rounded-md bg-forest px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-forest-800">
             Verify now
           </Link>
         </div>
       ) : null}
       {atLimit ? (
-        <p className="rounded-xl bg-info-soft px-5 py-4 text-sm text-ink">
+        <p className="rounded-lg bg-info-soft px-5 py-4 text-sm text-ink">
           You have {meta.rules.maxActiveListings} live listings, the most allowed at once. Mark one as sold or delete one to publish another.
         </p>
       ) : null}
@@ -101,9 +101,9 @@ function Form({ meta, me }: { meta: Meta; me: Me }) {
 function FormSkeleton() {
   return (
     <div className="flex flex-col gap-6">
-      <Skeleton className="h-48 rounded-xl" />
-      <Skeleton className="h-72 rounded-xl" />
-      <Skeleton className="h-40 rounded-xl" />
+      <Skeleton className="h-48 rounded-lg" />
+      <Skeleton className="h-72 rounded-lg" />
+      <Skeleton className="h-40 rounded-lg" />
     </div>
   );
 }

@@ -157,7 +157,7 @@ export function ListingForm({
 
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+    <section className="rounded-lg border border-border bg-surface p-5 sm:p-6">
       <h2 className="font-bold text-ink">{title}</h2>
       {description ? <p className="mt-0.5 text-sm text-ink-muted">{description}</p> : null}
       <div className="mt-4 flex flex-col gap-4">{children}</div>

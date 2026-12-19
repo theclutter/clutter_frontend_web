@@ -36,7 +36,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
   const loginHref = `/login?next=${encodeURIComponent(pathname)}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-surface">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Link href="/" className="shrink-0" aria-label="theclutter home">
           <Image src="/brand/wordmark-on-light.png" alt="theclutter" width={132} height={27} priority />
@@ -46,8 +46,8 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search phones, furniture, fashion in Abakaliki…"
-            className="h-11 w-full rounded-full border border-border bg-mist pr-4 pl-10 text-sm text-ink placeholder:text-ink-subtle focus:border-green focus:bg-surface focus:outline-none"
+            placeholder="Search for phones, furniture, clothes…"
+            className="h-10 w-full rounded-md border border-border-strong bg-surface pr-4 pl-10 text-sm text-ink placeholder:text-ink-subtle focus:border-green focus:ring-1 focus:ring-green focus:outline-none"
             aria-label="Search listings"
           />
         </form>
@@ -73,13 +73,13 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
           </Link>
           {user ? (
             <div className="relative">
-              <button onClick={() => setMenu((open) => !open)} className="flex cursor-pointer items-center gap-2 rounded-full p-0.5 hover:ring-2 hover:ring-mint" aria-label="Account menu" aria-expanded={menu}>
+              <button onClick={() => setMenu((open) => !open)} className="flex cursor-pointer items-center gap-2 rounded-full p-0.5 hover:ring-2 hover:ring-border" aria-label="Account menu" aria-expanded={menu}>
                 <Avatar name={user.name} src={user.avatarUrl} size={36} />
               </button>
               {menu ? (
                 <>
                   <button className="fixed inset-0 z-10 cursor-default" aria-label="Close menu" onClick={() => setMenu(false)} />
-                  <div className="absolute right-0 z-20 mt-2 w-60 overflow-hidden rounded-lg border border-border bg-surface shadow-xl">
+                  <div className="absolute right-0 z-20 mt-2 w-60 overflow-hidden rounded-lg border border-border bg-surface shadow-lg">
                     <div className="border-b border-border px-4 py-3">
                       <p className="truncate font-semibold text-ink">{user.name}</p>
                       <p className="truncate text-xs text-ink-muted">{user.email}</p>
@@ -104,7 +104,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
           ) : signedIn && me.isLoading ? (
             <span className="size-9 animate-pulse rounded-full bg-muted" />
           ) : (
-            <Link href={loginHref} className="rounded-md px-3 py-2 text-sm font-semibold text-forest hover:bg-mint">
+            <Link href={loginHref} className="rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-muted">
               Sign in
             </Link>
           )}
@@ -128,7 +128,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
       ) : null}
       <form onSubmit={search} className="relative px-4 pb-3 md:hidden" role="search">
         <Search className="pointer-events-none absolute top-1/2 left-7 size-4 -translate-y-[calc(50%+6px)] text-ink-subtle" />
-        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search items in Abakaliki" className="h-10 w-full rounded-full border border-border bg-mist pr-4 pl-10 text-sm focus:border-green focus:outline-none" aria-label="Search listings" />
+        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search items" className="h-10 w-full rounded-md border border-border-strong bg-surface pr-4 pl-10 text-sm focus:border-green focus:ring-1 focus:ring-green focus:outline-none" aria-label="Search listings" />
       </form>
     </header>
   );

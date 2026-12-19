@@ -24,7 +24,7 @@ export function PhoneVerification({ next }: { next: string | null }) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  if (!me.data) return <Skeleton className="h-72 max-w-xl rounded-xl" />;
+  if (!me.data) return <Skeleton className="h-72 max-w-xl rounded-lg" />;
   const verified = me.data.phoneVerified && !changing;
 
   async function request(event?: React.FormEvent) {
@@ -68,16 +68,14 @@ export function PhoneVerification({ next }: { next: string | null }) {
   return (
     <div className="flex max-w-xl flex-col gap-6">
       <div>
-        <h1 className="font-display text-3xl text-ink">Phone number</h1>
+        <h1 className="font-display text-2xl text-ink">Phone number</h1>
         <p className="mt-1 text-ink-muted">You need a verified number to sell or to contact sellers. Buyers reach you on it by WhatsApp or a call.</p>
       </div>
       <Card className="p-6">
         {verified ? (
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-full bg-mint text-green">
-                <BadgeCheck className="size-6" />
-              </span>
+              <BadgeCheck className="size-7 shrink-0 text-green" />
               <div>
                 <p className="font-semibold text-ink">{me.data.phone}</p>
                 <p className="text-sm text-green">Verified</p>

@@ -123,7 +123,7 @@ function EnquiryButton({ listing, signedIn }: { listing: Listing; signedIn: bool
               key={entry}
               type="button"
               onClick={() => setMessage(entry)}
-              className={cn("cursor-pointer rounded-full border px-3 py-1.5 text-sm font-medium", message === entry ? "border-forest bg-forest text-white" : "border-border bg-surface text-forest hover:bg-mint")}
+              className={cn("cursor-pointer rounded-full border px-3 py-1.5 text-sm font-medium", message === entry ? "border-forest bg-forest text-white" : "border-border bg-surface text-forest hover:bg-muted")}
             >
               {entry}
             </button>
@@ -132,7 +132,7 @@ function EnquiryButton({ listing, signedIn }: { listing: Listing; signedIn: bool
         <Field label="Your message" htmlFor="enquiry-message" hint={`${message.length}/${ENQUIRY_MAX}`}>
           <Textarea id="enquiry-message" rows={4} maxLength={ENQUIRY_MAX} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Hi, is this still available?" />
         </Field>
-        <p className="rounded-lg bg-mint px-3 py-2 text-sm text-forest">
+        <p className="rounded-md bg-muted px-3 py-2 text-sm text-forest">
           <strong>The seller sees your name and phone number.</strong> There&apos;s no chat on theclutter, so they&apos;ll reply on WhatsApp or by phone.
         </p>
       </Dialog>
@@ -165,7 +165,7 @@ export function SaveButton({ listing, signedIn }: { listing: Listing; signedIn: 
   }
 
   return (
-    <Button variant="outline" icon={Heart} disabled={busy} onClick={() => void toggle()} className={cn(saved && "border-green bg-mint text-forest [&_svg]:fill-green [&_svg]:text-green")} aria-pressed={saved}>
+    <Button variant="outline" icon={Heart} disabled={busy} onClick={() => void toggle()} className={cn(saved && "border-green text-forest [&_svg]:fill-green [&_svg]:text-green")} aria-pressed={saved}>
       {saved ? "Saved" : "Save"}
     </Button>
   );
@@ -290,9 +290,9 @@ export function OwnerPanel({ listing }: { listing: Listing }) {
   ];
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border-2 border-green/30 bg-mint/30 p-5">
+    <div className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-5">
       <div>
-        <p className="text-xs font-bold tracking-widest text-green uppercase">Your listing</p>
+        <p className="text-sm font-semibold text-ink">Your listing</p>
         {listing.status === "active" && fresh ? (
           <p className="mt-1 text-sm text-ink">
             {fresh.state === "expiring" ? <strong className="text-warning">Expires {timeUntil(listing.expiresAt)}. </strong> : <>Live until {formatDate(listing.expiresAt)}. </>}
@@ -310,7 +310,7 @@ export function OwnerPanel({ listing }: { listing: Listing }) {
         {stats.map((stat) => (
           <div key={stat.label} className="rounded-lg bg-surface px-3 py-2 text-center">
             <dt className="text-[11px] font-semibold text-ink-muted uppercase">{stat.label}</dt>
-            <dd className="font-display text-xl text-ink tabular">{stat.value.toLocaleString()}</dd>
+            <dd className="text-xl font-bold text-ink tabular">{stat.value.toLocaleString()}</dd>
           </div>
         ))}
       </dl>

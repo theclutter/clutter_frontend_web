@@ -61,7 +61,7 @@ export function PhotoUploader({ images, onChange, max, min }: { images: ListingI
           <div key={image.publicId} className="group relative aspect-square overflow-hidden rounded-lg bg-muted ring-1 ring-border">
             {/* eslint-disable-next-line @next/next/no-img-element -- uploaded listing photo */}
             <img src={image.url} alt={`Photo ${index + 1}`} className="size-full object-cover" />
-            {index === 0 ? <span className="absolute top-1.5 left-1.5 rounded-full bg-forest px-2 py-0.5 text-[10px] font-bold text-lime">COVER</span> : null}
+            {index === 0 ? <span className="absolute top-1.5 left-1.5 rounded bg-forest px-1.5 py-0.5 text-[11px] font-medium text-white">Cover</span> : null}
             <div className="absolute inset-x-0 bottom-0 flex justify-end gap-1 bg-gradient-to-t from-black/50 p-1.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
               {index > 0 ? (
                 <button type="button" onClick={() => makeCover(index)} className="grid size-7 cursor-pointer place-items-center rounded-full bg-white text-forest" aria-label="Use as cover photo" title="Use as cover">
@@ -80,7 +80,7 @@ export function PhotoUploader({ images, onChange, max, min }: { images: ListingI
           </div>
         ))}
         {room > 0 ? (
-          <button type="button" onClick={() => input.current?.click()} className={cn("flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-border-strong text-ink-muted hover:border-green hover:bg-mint/40 hover:text-forest")}>
+          <button type="button" onClick={() => input.current?.click()} className={cn("flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-border-strong text-ink-muted hover:border-green hover:bg-mist hover:text-forest")}>
             <ImagePlus className="size-6" />
             <span className="text-xs font-semibold">Add photos</span>
           </button>

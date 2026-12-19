@@ -93,8 +93,8 @@ export default async function ListingPage({ params }: Props) {
               <Badge>{listing.conditionLabel}</Badge>
               {listing.negotiable ? <Badge tone="info">Negotiable</Badge> : null}
             </div>
-            <h1 className="text-2xl font-bold text-ink sm:text-3xl">{listing.title}</h1>
-            <p className="font-display text-3xl text-forest sm:text-4xl">{formatNaira(listing.price)}</p>
+            <h1 className="text-xl font-semibold text-ink sm:text-2xl">{listing.title}</h1>
+            <p className="text-3xl font-bold text-ink tabular">{formatNaira(listing.price)}</p>
             <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-ink-muted">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-4" /> {listing.area ? `${listing.area.name}, ${listing.area.city}` : "Abakaliki"}
@@ -125,7 +125,7 @@ export default async function ListingPage({ params }: Props) {
           )}
 
           {seller ? (
-            <Link href={`/sellers/${seller.id}`} className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4 hover:border-green">
+            <Link href={`/sellers/${seller.id}`} className="flex items-center gap-4 rounded-lg border border-border bg-surface p-4 hover:border-border-strong">
               <Avatar name={seller.name} src={seller.avatarUrl} size={52} />
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-1.5 font-semibold text-ink">
@@ -141,7 +141,7 @@ export default async function ListingPage({ params }: Props) {
             </Link>
           ) : null}
 
-          <div className="rounded-xl bg-warning-soft/60 p-4 text-sm text-ink">
+          <div className="rounded-lg border border-border bg-surface p-4 text-sm text-ink">
             <p className="flex items-center gap-2 font-semibold">
               <ShieldAlert className="size-4 text-warning" /> Stay safe
             </p>
@@ -165,7 +165,7 @@ export default async function ListingPage({ params }: Props) {
 
       {similar.length ? (
         <section className="mt-16">
-          <h2 className="font-display text-2xl text-ink">Similar items</h2>
+          <h2 className="font-display text-xl text-ink">Similar items</h2>
           <div className="mt-5">
             <ListingGrid listings={similar.slice(0, 10)} />
           </div>

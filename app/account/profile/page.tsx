@@ -16,10 +16,10 @@ export default function ProfilePage() {
   return (
     <div className="flex max-w-2xl flex-col gap-6">
       <div>
-        <h1 className="font-display text-3xl text-ink">Profile</h1>
+        <h1 className="font-display text-2xl text-ink">Profile</h1>
         <p className="mt-1 text-ink-muted">Buyers see your name, photo, area and bio on your listings.</p>
       </div>
-      {me.data && meta.data ? <ProfileForm me={me.data} meta={meta.data} /> : <Skeleton className="h-96 rounded-xl" />}
+      {me.data && meta.data ? <ProfileForm me={me.data} meta={meta.data} /> : <Skeleton className="h-96 rounded-lg" />}
     </div>
   );
 }

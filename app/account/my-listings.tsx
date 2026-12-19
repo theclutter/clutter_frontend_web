@@ -32,7 +32,7 @@ export function MyListings() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl text-ink">My listings</h1>
+          <h1 className="font-display text-2xl text-ink">My listings</h1>
           <p className="mt-1 text-ink-muted">Confirm items weekly so buyers know they&apos;re still available.</p>
         </div>
         <Link href="/sell" className="inline-flex h-10 items-center gap-2 rounded-md bg-green px-4 text-sm font-semibold text-white hover:bg-green-700">
@@ -46,17 +46,17 @@ export function MyListings() {
           { label: "Enquiries", value: totals?.contacts, icon: MessageCircle },
           { label: "Saves", value: totals?.saves, icon: Heart },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-xl border border-border bg-surface p-4">
+          <div key={stat.label} className="rounded-lg border border-border bg-surface p-4">
             <p className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
               <stat.icon className="size-3.5" /> {stat.label}
             </p>
-            {stat.value === undefined ? <Skeleton className="mt-2 h-7 w-16" /> : <p className="mt-1 font-display text-2xl text-ink tabular">{stat.value.toLocaleString()}</p>}
+            {stat.value === undefined ? <Skeleton className="mt-2 h-7 w-16" /> : <p className="mt-1 text-2xl font-bold text-ink tabular">{stat.value.toLocaleString()}</p>}
           </div>
         ))}
       </div>
 
       {counts?.expiring ? (
-        <button onClick={() => { setTab("expiring"); setPage(1); }} className="flex cursor-pointer items-center gap-3 rounded-xl border border-warning/30 bg-warning-soft px-5 py-4 text-left">
+        <button onClick={() => { setTab("expiring"); setPage(1); }} className="flex cursor-pointer items-center gap-3 rounded-lg border border-warning/30 bg-warning-soft px-5 py-4 text-left">
           <RefreshCw className="size-5 shrink-0 text-warning" />
           <span className="text-sm text-ink">
             <strong>{counts.expiring} {counts.expiring === 1 ? "listing expires" : "listings expire"} soon.</strong> Confirm {counts.expiring === 1 ? "it's" : "they're"} still available to keep {counts.expiring === 1 ? "it" : "them"} live.
@@ -78,15 +78,15 @@ export function MyListings() {
       ) : !listings.data ? (
         <div className="flex flex-col gap-3">
           {Array.from({ length: 4 }, (_, index) => (
-            <Skeleton key={index} className="h-24 rounded-xl" />
+            <Skeleton key={index} className="h-24 rounded-lg" />
           ))}
         </div>
       ) : listings.data.items.length === 0 ? (
-        <div className="rounded-xl border border-border bg-surface">
+        <div className="rounded-lg border border-border bg-surface">
           <EmptyState icon={Plus} title="Nothing here" body={TABS.find((item) => item.value === tab)!.empty} action={tab === "active" ? <Link href="/sell" className="text-sm font-semibold text-green hover:underline">Sell an item</Link> : undefined} />
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="overflow-hidden rounded-lg border border-border bg-surface">
           <ul className="divide-y divide-border">
             {listings.data.items.map((listing) => (
               <MyListingRow key={listing.id} listing={listing} />
@@ -128,7 +128,7 @@ function MyListingRow({ listing }: { listing: Listing }) {
         <Link href={`/listings/${listing.id}`} className="line-clamp-1 font-semibold text-ink hover:underline">
           {listing.title}
         </Link>
-        <p className="font-display text-ink">{formatNaira(listing.price)}</p>
+        <p className="font-semibold text-ink tabular">{formatNaira(listing.price)}</p>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
           <FreshnessBadge freshness={listing.freshness} status={listing.status} />
           <span className="inline-flex items-center gap-1 tabular">

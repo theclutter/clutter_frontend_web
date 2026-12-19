@@ -5,7 +5,6 @@ import { getMeta, searchListings, type ListingSearch } from "@/lib/server/api";
 import { ListingGrid } from "@/components/listing-card";
 import { PageLinks } from "@/components/page-links";
 import { AutoSubmitForm } from "@/components/auto-submit-form";
-import { categoryIcon } from "@/components/category-icon";
 import { cn } from "@/lib/utils";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -73,15 +72,14 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
-        <Link href={hrefWith({ category: undefined, page: 1 })} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-semibold", !category ? "border-forest bg-forest text-lime" : "border-border bg-surface text-ink hover:border-green")}>
+        <Link href={hrefWith({ category: undefined, page: 1 })} className={cn("shrink-0 rounded-md border px-3 py-1.5 text-sm font-medium", !category ? "border-forest bg-forest text-white" : "border-border bg-surface text-ink hover:border-border-strong")}>
           All
         </Link>
         {categories.map((item) => {
-          const Icon = categoryIcon(item.icon);
           const selected = item.slug === filters.category;
           return (
-            <Link key={item.id} href={hrefWith({ category: item.slug, page: 1 })} className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold", selected ? "border-forest bg-forest text-lime" : "border-border bg-surface text-ink hover:border-green")}>
-              <Icon className="size-4" /> {item.name}
+            <Link key={item.id} href={hrefWith({ category: item.slug, page: 1 })} className={cn("shrink-0 rounded-md border px-3 py-1.5 text-sm font-medium", selected ? "border-forest bg-forest text-white" : "border-border bg-surface text-ink hover:border-border-strong")}>
+              {item.name}
             </Link>
           );
         })}
@@ -107,7 +105,7 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
                   <input name="max" inputMode="numeric" pattern="\d*" defaultValue={filters.max} placeholder="Max" aria-label="Maximum price in naira" className="h-10 w-full rounded-md border border-border px-3 text-sm focus:border-green focus:outline-none" />
                 </div>
               </fieldset>
-              <button className="h-10 cursor-pointer rounded-md bg-green text-sm font-semibold text-white hover:bg-green-700">Apply</button>
+              <button className="h-10 cursor-pointer rounded-md bg-green text-sm font-semibold text-white shadow-sm hover:bg-green-700">Apply</button>
               {active.length ? (
                 <Link href="/listings" className="text-center text-sm font-semibold text-ink-muted hover:text-ink">
                   Clear all filters
@@ -146,7 +144,7 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
           {active.length ? (
             <div className="mt-4 flex flex-wrap gap-2">
               {active.map((item) => (
-                <Link key={item.label} href={item.href} className="inline-flex items-center gap-1.5 rounded-full bg-mint px-3 py-1 text-xs font-semibold text-forest hover:bg-lime">
+                <Link key={item.label} href={item.href} className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-muted">
                   {item.label} <X className="size-3.5" />
                 </Link>
               ))}
@@ -157,8 +155,8 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
             {result.items.length ? (
               <ListingGrid listings={result.items} />
             ) : (
-              <div className="flex flex-col items-center rounded-xl border border-dashed border-border-strong bg-surface px-6 py-16 text-center">
-                <SearchX className="size-10 text-ink-subtle" />
+              <div className="flex flex-col items-center rounded-lg border border-border bg-surface px-6 py-16 text-center">
+                <SearchX className="size-8 text-ink-subtle" strokeWidth={1.5} />
                 <p className="mt-3 font-semibold text-ink">{result.ok ? "Nothing matches yet" : "We couldn't load listings"}</p>
                 <p className="mt-1 max-w-sm text-sm text-ink-muted">{result.ok ? "Try fewer filters or a different word. New items are listed every day." : "Please refresh the page in a moment."}</p>
                 {active.length ? (

@@ -22,7 +22,7 @@ export function SavedItems() {
     );
   if (!saved.data.items.length)
     return (
-      <div className="rounded-xl border border-border bg-surface">
+      <div className="rounded-lg border border-border bg-surface">
         <EmptyState icon={Heart} title="No saved items yet" body="Tap Save on any listing to keep it here." action={<Link href="/listings" className="text-sm font-semibold text-green hover:underline">Browse items</Link>} />
       </div>
     );

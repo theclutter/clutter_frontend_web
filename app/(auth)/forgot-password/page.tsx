@@ -29,7 +29,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ink">Forgot your password?</h1>
+      <h1 className="font-display text-2xl text-ink">Forgot your password?</h1>
       <p className="mt-2 text-ink-muted">Enter your email and we&apos;ll send you a 6-digit code to reset it.</p>
       <form onSubmit={submit} className="mt-8 flex flex-col gap-4" noValidate>
         <Field label="Email" htmlFor="email" error={error}>

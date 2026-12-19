@@ -74,7 +74,7 @@ export default function NotificationsPage() {
   return (
     <div className="flex max-w-3xl flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="font-display text-3xl text-ink">Notifications</h1>
+        <h1 className="font-display text-2xl text-ink">Notifications</h1>
         {unread ? (
           <Button variant="outline" size="sm" icon={CheckCheck} onClick={() => void readAll()}>
             Mark all as read
@@ -84,9 +84,9 @@ export default function NotificationsPage() {
       {list.isError ? (
         <ErrorBox message={errorMessage(list.error)} onRetry={() => void list.refetch()} />
       ) : !list.data ? (
-        <Skeleton className="h-80 rounded-xl" />
+        <Skeleton className="h-80 rounded-lg" />
       ) : !list.data.items.length ? (
-        <div className="rounded-xl border border-border bg-surface">
+        <div className="rounded-lg border border-border bg-surface">
           <EmptyState
             icon={Bell}
             title="No notifications yet"
@@ -94,7 +94,7 @@ export default function NotificationsPage() {
           />
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="overflow-hidden rounded-lg border border-border bg-surface">
           <ul className="divide-y divide-border">
             {list.data.items.map((item) => {
               const reply = replyLinks(item);
@@ -104,7 +104,7 @@ export default function NotificationsPage() {
                     onClick={() => void open(item)}
                     className={cn(
                       "flex w-full cursor-pointer gap-4 px-5 py-4 text-left hover:bg-mist",
-                      !item.readAt && "bg-mint/30"
+                      !item.readAt && "bg-mist"
                     )}
                   >
                     <span
@@ -138,7 +138,7 @@ export default function NotificationsPage() {
                       {reply.tel ? (
                         <a
                           href={reply.tel}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm font-semibold text-forest hover:bg-mint"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm font-semibold text-forest hover:bg-muted"
                         >
                           <Phone className="size-4" /> Call {reply.name}
                         </a>
